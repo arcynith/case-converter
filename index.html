@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Case Converter — Ubah Format Huruf</title>
+    <meta
+      name="description"
+      content="Alat konversi teks uppercase, lowercase, title case, dll."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --bg: #fffbeb;
+        --card: #ffffff;
+        --text: #1e293b;
+        --dim: #64748b;
+        --line: #fcd34d;
+        --yellow: #f59e0b;
+        --yellow-hover: #d97706;
+        --font: "Outfit", sans-serif;
+        --mono: "JetBrains Mono", monospace;
+      }
+      body {
+        font-family: var(--font);
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: clamp(16px, 4vw, 32px);
+      }
+      .container {
+        max-width: 800px;
+        width: 100%;
+      }
+      header {
+        text-align: center;
+        margin-bottom: 24px;
+      }
+      .badge {
+        font-family: var(--mono);
+        font-size: 9px;
+        color: var(--yellow-hover);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        display: inline-block;
+        margin-bottom: 8px;
+        background: rgba(245, 158, 11, 0.1);
+        padding: 4px 10px;
+        border-radius: 20px;
+      }
+      h1 {
+        font-size: clamp(24px, 5vw, 36px);
+        font-weight: 700;
+        letter-spacing: -0.5px;
+      }
+      h1 span {
+        color: var(--yellow-hover);
+      }
+
+      .workspace {
+        background: var(--card);
+        border: 2px solid var(--line);
+        border-radius: 16px;
+        box-shadow: 0 10px 15px -3px rgba(245, 158, 11, 0.1);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .tools {
+        padding: 16px;
+        background: #fef3c7;
+        border-bottom: 2px solid var(--line);
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .btn {
+        padding: 8px 16px;
+        background: var(--card);
+        border: 1px solid var(--yellow);
+        color: var(--yellow-hover);
+        border-radius: 8px;
+        font-family: var(--font);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .btn:hover {
+        background: var(--yellow);
+        color: #fff;
+      }
+      .btn-action {
+        background: var(--text);
+        color: #fff;
+        border-color: var(--text);
+      }
+      .btn-action:hover {
+        background: #0f172a;
+        border-color: #0f172a;
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 300px;
+        padding: 24px;
+        border: none;
+        font-family: var(--font);
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--text);
+        outline: none;
+        resize: vertical;
+      }
+      .statusbar {
+        padding: 12px 24px;
+        background: #f8fafc;
+        border-top: 1px solid var(--line);
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--dim);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      footer {
+        text-align: center;
+        font-size: 11px;
+        color: var(--dim);
+        margin-top: 24px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="badge">🔠 PROJECT #97 — TEKS</div>
+        <h1>Case <span>Converter</span></h1>
+      </header>
+
+      <div class="workspace">
+        <div class="tools">
+          <button class="btn" onclick="conv('upper')">UPPERCASE</button>
+          <button
+            class="btn"
+            style="text-transform: lowercase"
+            onclick="conv('lower')"
+          >
+            lowercase
+          </button>
+          <button
+            class="btn"
+            style="text-transform: capitalize"
+            onclick="conv('title')"
+          >
+            Title Case
+          </button>
+          <button class="btn" onclick="conv('sentence')">Sentence case.</button>
+          <button class="btn" onclick="conv('camel')">camelCase</button>
+          <button class="btn" onclick="conv('snake')">snake_case</button>
+          <button class="btn" onclick="conv('kebab')">kebab-case</button>
+          <button class="btn" onclick="conv('pascal')">PascalCase</button>
+          <div
+            style="
+              width: 100%;
+              height: 1px;
+              background: rgba(245, 158, 11, 0.2);
+              margin: 4px 0;
+            "
+          ></div>
+          <button class="btn btn-action" onclick="copy()">📋 Copy Text</button>
+          <button
+            class="btn btn-action"
+            onclick="clearTxt()"
+            style="background: #ef4444; border-color: #ef4444"
+          >
+            🗑 Clear
+          </button>
+        </div>
+
+        <textarea
+          id="txt"
+          placeholder="Masukkan teks Anda di sini..."
+          spellcheck="false"
+          oninput="updStat()"
+        ></textarea>
+
+        <div class="statusbar">
+          <span id="charCount">0 characters</span>
+          <span id="wordCount">0 words</span>
+        </div>
+      </div>
+
+      <footer>&copy; 2026 Case Converter</footer>
+    </div>
+
+    <script>
+      const txt = document.getElementById("txt");
+
+      function updStat() {
+        const v = txt.value;
+        document.getElementById("charCount").textContent =
+          v.length + " characters";
+        document.getElementById("wordCount").textContent =
+          (v.trim() ? v.trim().split(/\s+/).length : 0) + " words";
+      }
+
+      function conv(type) {
+        if (!txt.value) return;
+        let res = txt.value;
+        switch (type) {
+          case "upper":
+            res = res.toUpperCase();
+            break;
+          case "lower":
+            res = res.toLowerCase();
+            break;
+          case "title":
+            res = res
+              .toLowerCase()
+              .split(/\s+/)
+              .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+              .join(" ");
+            break;
+          case "sentence":
+            res = res
+              .toLowerCase()
+              .replace(/(^\s*\w|[.!?]\s*\w)/g, (c) => c.toUpperCase());
+            break;
+          case "camel":
+            res = res
+              .toLowerCase()
+              .replace(/[^a-zA-Z0-9]+(.)/g, (m, chr) => chr.toUpperCase())
+              .replace(/[^a-zA-Z0-9]/g, "");
+            break;
+          case "snake":
+            res =
+              res
+                .match(
+                  /[A-Z]{2,}(?=[A-Z][a-z]+[0-9]*|\b)|[A-Z]?[a-z]+[0-9]*|[A-Z]|[0-9]+/g,
+                )
+                ?.map((x) => x.toLowerCase())
+                .join("_") || res;
+            break;
+          case "kebab":
+            res =
+              res
+                .match(
+                  /[A-Z]{2,}(?=[A-Z][a-z]+[0-9]*|\b)|[A-Z]?[a-z]+[0-9]*|[A-Z]|[0-9]+/g,
+                )
+                ?.map((x) => x.toLowerCase())
+                .join("-") || res;
+            break;
+          case "pascal":
+            res = res
+              .toLowerCase()
+              .replace(/[^a-zA-Z0-9]+(.)/g, (m, chr) => chr.toUpperCase())
+              .replace(/[^a-zA-Z0-9]/g, "");
+            res = res.charAt(0).toUpperCase() + res.slice(1);
+            break;
+        }
+        txt.value = res;
+        updStat();
+      }
+
+      function copy() {
+        navigator.clipboard.writeText(txt.value);
+        alert("Teks disalin!");
+      }
+      function clearTxt() {
+        if (confirm("Hapus teks?")) {
+          txt.value = "";
+          updStat();
+        }
+      }
+    </script>
+  </body>
+</html>
